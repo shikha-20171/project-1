@@ -1,0 +1,121 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-sand text-ink;
+  background-image:
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.65), rgba(248, 239, 229, 0.9)),
+    radial-gradient(circle at top left, rgba(246, 196, 83, 0.2), transparent 24%),
+    radial-gradient(circle at top right, rgba(159, 227, 215, 0.28), transparent 22%);
+}
+
+::selection {
+  background: rgba(255, 107, 87, 0.2);
+}
+
+.section-shell {
+  @apply mx-auto w-full max-w-7xl px-6 lg:px-8;
+}
+
+.glass-panel {
+  @apply border border-white/60 bg-white/80 backdrop-blur;
+}
+
+.eyebrow {
+  @apply inline-flex items-center rounded-full border border-ink/10 bg-white/80 px-4 py-2 text-xs font-semibold uppercase tracking-[0.24em] text-ink/70;
+}
+
+.animate-marquee {
+  width: max-content;
+  animation: marquee 26s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+.animate-kenburns {
+  animation: kenburns 24s ease-in-out infinite alternate;
+}
+
+.animate-drift {
+  animation: drift 14s ease-in-out infinite;
+}
+
+.animate-drift-reverse {
+  animation: drift-reverse 16s ease-in-out infinite;
+}
+
+.animate-hero-slide {
+  animation: hero-slide 20s infinite;
+}
+
+@keyframes marquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes kenburns {
+  0% {
+    transform: scale(1.02) translate3d(0, 0, 0);
+  }
+  100% {
+    transform: scale(1.12) translate3d(-1.5%, -1%, 0);
+  }
+}
+
+@keyframes drift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(-14px, 16px, 0) rotate(-2deg);
+  }
+}
+
+@keyframes drift-reverse {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(16px, -14px, 0) rotate(2deg);
+  }
+}
+
+@keyframes hero-slide {
+  0% {
+    opacity: 0;
+    transform: scale(1);
+  }
+  5% {
+    opacity: 1;
+    transform: scale(1.01);
+  }
+  22% {
+    opacity: 1;
+    transform: scale(1.04);
+  }
+  27% {
+    opacity: 0;
+    transform: scale(1.06);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.06);
+  }
+}
